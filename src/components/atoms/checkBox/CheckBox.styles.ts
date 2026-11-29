@@ -7,7 +7,6 @@ export const CheckBox = styled.span`
 	display: inline-block;
 	vertical-align: top;
 	min-height: 24px;
-	z-index: 99;
 	
 	.ui-input {
 		position: absolute;

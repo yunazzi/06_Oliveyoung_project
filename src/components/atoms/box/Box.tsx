@@ -12,7 +12,7 @@ export const Box = ({
     type = 'gray',
     size = 'md', // 16px
     children,
-    className = 'mt-24',
+    className,
 }:Props) => {
     return (
         <S.Box $size={size} $type={type} className={className}>

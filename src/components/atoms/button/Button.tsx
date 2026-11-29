@@ -27,6 +27,8 @@ type Props = {
 	iconColor?: IconColor;
 	to?: string;
 	radius?: 'sm' | 'md';
+	textVariant?: TypographyVariant;
+	textWeight?: TypographyWeight;
 }
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'auto';
@@ -67,8 +69,14 @@ export const Button = ({
 	to,
 	status = 'def',
 	radius= 'sm',
+   textVariant,
+   textWeight
 }:Props) => {
-	const textStyle = textStyleByButtonSize[size];
+	const defaultTextStyle = textStyleByButtonSize[size];
+	const textStyle: TextStyle = {
+		variant: textVariant ?? defaultTextStyle.variant,
+		weight: textWeight ?? defaultTextStyle.weight,
+	};
 	const iconSize = type === 'text' && size === 'lg' ? 'xl' : iconSizeByButtonSize[size];
 
 	return(

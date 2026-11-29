@@ -5,6 +5,7 @@ import {Icon} from "@/components";
 export type FoldOption = {
 	title?: React.ReactNode;
 	children?: React.ReactNode;
+	closeChildren?: React.ReactNode;
 }
 
 type Props = {
@@ -35,18 +36,21 @@ export const FoldingBox = ({
 								<div className="fold-title">
 									{item.title}
 								</div>
-								<Icon
-									name={isOpen? 'upArrow': 'downArrow'}
-									isButton size={'md'}
+								<button
+									type="button"
+									className="btn-fold"
 									onClick={() => handleToggle(idx)}
-									className={'btn-fold'}
-								/>
+									aria-expanded={isOpen}
+									aria-label={isOpen ? '닫기' : '열기'}
+								>
+									<Icon className={'icon-fold'} name={isOpen ? 'upArrow' : 'downArrow'} size="md" />
+								</button>
 							</div>
 							{/* 폴딩 컨텐츠 */}
-							{isOpen && (
-								<div className="fold-content">
-									{item.children}
-								</div>
+							{(isOpen || item.closeChildren) && (
+							<div className="fold-content">
+								{isOpen? item.children : item.closeChildren}
+							</div>
 							)}
 						</li>
 					)

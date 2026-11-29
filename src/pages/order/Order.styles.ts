@@ -49,7 +49,7 @@ export const ContBox = styled.div`
 	padding: 24px;
 	border-radius: 20px;
     
-    .info-box {
+    .addr-info-box {
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -84,18 +84,48 @@ export const ContBox = styled.div`
 			}
 		}
 	}
+    
+    .prod-fold-wrap {
+        
+    }
 `;
 
 export const AsideWrap = styled.div`
 	width: 360px;
-    padding: 24px;
-    background: var(--color-common-white);
-    border-radius: 20px;
     position: sticky;
-    max-height: 720px;
     top: 0;
     z-index: 9;
-	
+    
+    .payment-box {
+        background: var(--color-common-white);
+        padding: 24px;
+        border-radius: 20px;
+        
+        .checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid var(--color-gray-300);
+            padding-top: 12px;
+            margin-top: 16px;
+            
+            .checkbox-item {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                
+                .right-area {
+                    margin-left: auto;
+                    text-decoration: underline;
+                    color: var(--color-gray-500);
+                }
+                .checkbox-desc {
+                    padding: 4px 0 4px 28px;
+                }
+            }
+        }
+    }
+    
 	.price-info-footer {
 		display: flex;
 		align-items: center;

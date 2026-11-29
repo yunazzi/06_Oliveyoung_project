@@ -30,7 +30,7 @@ export const ThumbBox = ({
     };
 
 	return (
-		<S.ThumbBox $size={size}>
+		<S.ThumbBox $size={size} className={'thumb-box'}>
 			<img src={thumbImg} alt={thumbAlt} />
 			{size != 'xs' && bookmark && (
 				<S.bookmarkBtn

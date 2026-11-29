@@ -8,6 +8,7 @@ type Props = {
 	checked?: boolean;
 	text?: string;
 	color?: TypographyColor;
+	onChange?: (checked: boolean) => void;
 };
 
 export const CheckBox = ({
@@ -15,7 +16,8 @@ export const CheckBox = ({
 	disabled,
 	checked,
 	text,
-	color = 'black'
+	color = 'black',
+	onChange
 }:Props) => {
 	return (
 		<S.CheckBox className={'ui-chk'}>
@@ -24,6 +26,7 @@ export const CheckBox = ({
 				id={id}
 				disabled={disabled}
 				checked={checked}
+				onChange={(e) => onChange?.(e.target.checked)}
 			/>
 			<label htmlFor={id}>
 				<Typography as={'span'} className={'text'} weight={'medium'} color={color}>{text}</Typography>

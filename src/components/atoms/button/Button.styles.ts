@@ -84,10 +84,11 @@ export const Button = styled.button<StyledProps>`
     if ($type === 'text') return 'background: none; border: none;';
 
     const style = $type === 'solid' ? solidColorStyles[$status] : outlineColorStyles[$status];
-    return `
-        background-color: ${style.bg};
-        border: 1px solid ${style.border};
-    `;
-	
-}}
+		return `
+			background-color: ${style.bg};
+			border: 1px solid ${style.border};
+		`;
+	}}
+
+	width: ${({$size}) => ($size === 'lg' ? '100%' : '')}
 `;

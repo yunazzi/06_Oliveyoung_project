@@ -10,6 +10,7 @@ export {GoodsGroup} from "@/components/atoms/goodsGroup/GoodsGroup.tsx";
 export {Review} from "@/components/atoms/review/Review.tsx";
 export {BreadCrumbs} from "@/components/atoms/breadCrumbs/BreadCrumbs.tsx";
 export {Radio} from "@/components/atoms/radio/Radio.tsx";
+export {PayRadio} from "@/components/atoms/payRadio/PayRadio.tsx";
 export {CheckBox} from "@/components/atoms/checkBox/CheckBox.tsx";
 
 // molecules
@@ -23,6 +24,7 @@ export {Table} from '@/components/molecules/table/Table.tsx';
 export {FoldingBox} from '@/components/molecules/foldingBox/FoldingBox.tsx';
 export {InputBox} from "@/components/molecules/inputBox/InputBox.tsx";
 export {FormList} from "@/components/molecules/formList/FormList.tsx";
+export {ProdItem} from "@/components/molecules/prodItem/ProdItem.tsx";
 
 // organisms
 export {Header} from '@/components/organisms/header/Header.tsx';

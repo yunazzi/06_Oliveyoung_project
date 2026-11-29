@@ -14,9 +14,6 @@ export const SelectBox = styled.div<StyledProps>`
 
     .select-inner {
 		position: relative;
-        //position: absolute;
-        //top: 0;
-        //left: 0;
         width: 100%;
         z-index: ${({ $open }) => ($open ? 999 : 1)};
         background: var(--color-common-white);
@@ -37,7 +34,6 @@ export const SelectBox = styled.div<StyledProps>`
         padding: ${({ $type }) => ($type === 'def' ? '0 44px 0 12px' : '0 40px 0 8px')};
     }
 
-    /* 화살표: 열리면 위로 회전 */
     .select-btn::after {
         content: '';
         position: absolute;
@@ -48,7 +44,6 @@ export const SelectBox = styled.div<StyledProps>`
         margin-top: -12px;
         background: url(${downArrow}) no-repeat center / 24px;
         transform: rotate(${({ $open }) => ($open ? '180deg' : '0deg')});
-        transition: transform 0.2s;
     }
 
     .select-list {
