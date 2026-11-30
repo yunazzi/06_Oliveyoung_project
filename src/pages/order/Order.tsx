@@ -1,163 +1,18 @@
 import {
 	Layout, Typography, BreadCrumbs,
-	PageTitle, Table, InputBox, SelectBox,
+	PageTitle, Table, SelectBox,
 	Button, Tag, FoldingBox, FormList, Box, CheckBox,
-	ProdItem, PayRadio
+	ProdItem, PayMethod
 } from "@/components";
 
 import React from "react";
 import * as S from './Order.styles.ts';
-import type {SelectOption} from "@/components/molecules/selectBox/SelectBox.tsx";
-import type {DefaultData, ExtendedData} from "@/components/molecules/prodItem/ProdItem.tsx";
-import thumbImg01 from "@/assets/thumb-img01.png";
 
-const telephone: SelectOption[] = [
-	{label: '010'},
-	{label: '016'},
-	{label: '012'},
-]
-
-const email: SelectOption[] = [
-	{label: 'naver.com'},
-	{label: 'gmail.com'},
-	{label: 'daum.net'},
-	{label: 'hanmail.com'},
-]
-
-const deliveryMessage: SelectOption[] = [
-	{label: '배송시 요청사항을 선택해주세요.'},
-	{label: '부재시 문 앞에 놔주세요'},
-	{label: '경비실에 맡겨 주세요.'},
-	{label: '배송 전 연락 부탁드립니다.'},
-	{label: '파손에 위험이 있는 상품입니다. 배송시 주의해 주세요.'},
-	{label: '직접입력'},
-]
-
-const totalOrderTable = {
-	tableWidth: [
-		{ width: '116px' },
-		{ width: 'auto' }
-	],
-	tbody: [
-		{
-			text: <Typography variant={'subTitle'} weight={'medium'} color={'gray800'}>총 상품 금액</Typography>,
-			td: [{text: <Typography variant={'subTitle'} weight={'semiBold'}>34,600원</Typography>,}]
-		},
-		{
-			paddingTop: 8,
-			text: <Typography variant={'subTitle'} weight={'medium'} color={'gray800'}>쿠폰 할인 금액</Typography>,
-			td: [{text: <Typography variant={'subTitle'} weight={'semiBold'}>-4,000원</Typography>,}]
-		},
-		{
-			paddingTop: 16,
-			text: <Typography variant={'subTitle'} weight={'medium'} color={'gray800'}>CJ ONE 포인트</Typography>,
-			td: [{text: <Typography variant={'subTitle'} weight={'semiBold'}>0P</Typography>,}]
-		},
-		{
-			paddingTop: 8,
-			text: <Typography variant={'subTitle'} weight={'medium'} color={'gray800'}>올리브 포인트</Typography>,
-			td: [{text: <Typography variant={'subTitle'} weight={'semiBold'}>0P</Typography>,}]
-		},
-		{
-			paddingTop: 16,
-			text: <Typography variant={'subTitle'} weight={'medium'} color={'gray800'}>총 배송비</Typography>,
-			td: [{text: <Typography variant={'subTitle'} weight={'semiBold'}>5,500원</Typography>,}]
-		},
-		{
-			paddingTop: 12,
-			text: <Typography color={'gray700'}>- 올리브영 배송</Typography>,
-			td: [{text: <Typography color={'gray700'}>0원</Typography>,}]
-		},
-		{
-			paddingTop: 4,
-			text: <Typography color={'gray700'}>- 제휴 브랜드 배송</Typography>,
-			td: [{text: <Typography color={'gray700'}>5,500원</Typography>,}]
-		}
-	]
-}
-
-const orderTable = {
-	tableWidth: [
-		{ width: '116px' },
-		{ width: 'auto' }
-	],
-	tbody: [
-		{
-			text: '이름',
-			td: [
-				{text:
-					<div className={'input-group'}>
-						<InputBox type={'text'} value={'박혜원'} />
-					</div>
-				}
-			]
-		},
-		{
-			paddingTop: 20,
-			text: '전화번호',
-			td: [
-				{text:
-					<div className={'input-group gap-12'}>
-						<SelectBox title={'핸드폰번호'} options={telephone} />
-						<InputBox type={'text'} value={'30566867'} />
-					</div>
-				}
-			]
-		},
-		{
-			paddingTop: 20,
-			text: '이메일',
-			td: [
-				{text:
-					<div className={'input-group gap-8'}>
-						<InputBox type={'text'} value={'dbskgurwls'} />
-						@
-						<SelectBox title={'이메일'} options={email} />
-					</div>
-				}
-			]
-		}
-	]
-}
-
-const formList = [
-	{
-		title: 'CJ ONE 포인트',
-		count: 5690,
-		isTooltip: false,
-		value: 'CJ ONE 포인트는 최소 1,000원 이상 보유 시 10원 단위로 사용 가능해요',
-		btnText: '전액 사용',
-		isAccent: true
-	},
-	{
-		title: '올리브 포인트',
-		count: 5690,
-		isTooltip: true,
-		value: '올리브 포인트는 10P 단위로 사용 가능해요',
-		btnText: '전액 사용'
-	},
-	{
-		title: '올리브 기프트카드',
-		count: 5690,
-		isTooltip: true,
-		value: '올리브영 기프트카드는 최소 10원 이상 보유 시 1원 단위로 사용 가능해요',
-		btnText: '조회'
-	},
-	{
-		title: 'CJ 기프트카드',
-		count: 5690,
-		isTooltip: true,
-		value: 'CJ 기프트카드는 최소 10원 이상 보유 시 1원 단위로 사용 가능해요',
-		btnText: '조회'
-	},
-	{
-		title: '예치금',
-		count: 0,
-		isTooltip: false,
-		value: '예치금은 최소 1,000원 이상 보유 시 10원 단위로 사용 가능해요',
-		btnText: '전액 사용'
-	}
-];
+import {
+	paymentList, extendedList,
+	deliveryMessage, orderTable, formList,
+	totalOrderTable,
+} from "@/data";
 
 // 체크박스
 const  allAgreeList  = [
@@ -182,69 +37,6 @@ const  allAgreeList  = [
 		hasTerms: true
 	},
 ]
-
-const extendedList: {
-	defaultData: DefaultData;
-	extendedData: ExtendedData;
-} = {
-	defaultData: {
-		title: '[15년 연속 1위] 메디힐 에센셜 마스크팩10/10 +1매 기획 7종 골라담기 외 3건',
-		ThumbBoxList: [
-			{thumbImg: thumbImg01, thumbAlt: '마스크팩'},
-			{thumbImg: thumbImg01, thumbAlt: '마스크팩'},
-			{thumbImg: thumbImg01, thumbAlt: '마스크팩'},
-			{thumbImg: thumbImg01, thumbAlt: '마스크팩'},
-		],
-	},
-	extendedData: {
-		expProdList: [
-			{
-				deliveryOptions: '올리브영 배송 상품',
-				deliveryFee: '20,000원 이상 무료 배송',
-				prodList: [
-					{
-						thumbImg: thumbImg01,
-						thumbAlt: '마스크팩',
-						title: '[15년 연속 1위] 메디힐 에센셜 마스크팩10/10 +1매 기획 7종 골라담기',
-						option: '옵션 | 마데카소사이드 흔적리페어 10+1매',
-						price: 10000,
-						count: 1
-					},
-					{
-						thumbImg: thumbImg01,
-						thumbAlt: '마스크팩',
-						title: '[15년 연속 1위] 메디힐 에센셜 마스크팩10/10 +1매 기획 7종 골라담기',
-						option: '옵션 | 마데카소사이드 흔적리페어 10+1매',
-						price: 10000,
-						count: 1
-					}
-				]
-			},
-			{
-				deliveryOptions: '제휴 업체 배송 상품',
-				deliveryFee: '배송비 5,500원',
-				prodList: [
-					{
-						thumbImg: thumbImg01,
-						thumbAlt: '마스크팩',
-						title: '프로티원 에코젠 보틀 블랙 350ml',
-						price: 2000,
-						count: 1
-					},
-					{
-						thumbImg: thumbImg01,
-						thumbAlt: '마스크팩',
-						title: 'NCT WISH(엔시티 위시) CLIP PIN',
-						option: '옵션 | CLIP PIN_리쿠',
-						price: 12600,
-						count: 1
-					}
-				]
-			}
-		]
-	},
-};
-
 
 const orderProdList = [
 	{
@@ -402,7 +194,7 @@ export default function Order () {
 									<Typography variant={'title'} weight={'bold'}>결제 수단</Typography>
 								</div>
 
-								<PayRadio></PayRadio>
+								<PayMethod paymentList={paymentList} />
 							</S.ContBox>
 						</S.ContWrap>
 						<S.AsideWrap>

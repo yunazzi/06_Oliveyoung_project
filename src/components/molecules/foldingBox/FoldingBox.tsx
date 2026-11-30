@@ -49,6 +49,7 @@ export const FoldingBox = ({
 							{/* 폴딩 컨텐츠 */}
 							{(isOpen || item.closeChildren) && (
 							<div className="fold-content">
+
 								{isOpen? item.children : item.closeChildren}
 							</div>
 							)}
