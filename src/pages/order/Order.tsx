@@ -130,12 +130,29 @@ export default function Order () {
 									tbody={orderTable.tbody}
 								/>
 							</S.ContBox>
+							{/* 작업중 */}
+							{/* CASE: 오늘 드림 및 픽업 (start) */}
+							<S.ContBox>
+								<div className="cont-title pb-8 mb-16">
+									<Typography variant={'title'} weight={'bold'}>
+										배송 방법
+										<Typography as={'span'} color={'gray700'}>*오늘드림은 비대면으로 진행돼요.</Typography>
+									</Typography>
+									<div className="right-area">
+										<Typography variant={'subTitle'} weight={'medium'}>
+											배송비
+											<span>0원</span>
+										</Typography>
+									</div>
+								</div>
+							</S.ContBox>
+							{/* CASE: 오늘 드림 및 픽업 (end) */}
 							<S.ContBox>
 								<div className="cont-title pb-8 mb-16">
 									<Typography variant={'title'} weight={'bold'}>배송지 정보</Typography>
 									<div className="right-area">
 										<Button type='text' size='xs' text='변경' iconEnd={'right-arrow'}
-										        color={'gray700'} iconColor={'gray700'}/>
+												color={'gray700'} iconColor={'gray700'} />
 									</div>
 								</div>
 								<div className="addr-info-box">
