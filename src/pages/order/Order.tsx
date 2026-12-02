@@ -2,7 +2,7 @@ import {
 	Layout, Typography, BreadCrumbs,
 	PageTitle, Table, SelectBox,
 	Button, Tag, FoldingBox, FormList, Box, CheckBox,
-	ProdItem, PayMethod
+	ProdItem, PayMethod, Tab,
 } from "@/components";
 
 import React from "react";
@@ -11,7 +11,7 @@ import * as S from './Order.styles.ts';
 import {
 	paymentList, extendedList,
 	deliveryMessage, orderTable, formList,
-	totalOrderTable,
+	totalOrderTable, deliveryMethod
 } from "@/data";
 
 // 체크박스
@@ -136,7 +136,9 @@ export default function Order () {
 								<div className="cont-title pb-8 mb-16">
 									<Typography variant={'title'} weight={'bold'}>
 										배송 방법
-										<Typography as={'span'} color={'gray700'}>*오늘드림은 비대면으로 진행돼요.</Typography>
+										<Typography as={'span'} color={'gray700'}>
+											*오늘드림은 비대면으로 진행돼요.
+										</Typography>
 									</Typography>
 									<div className="right-area">
 										<Typography variant={'subTitle'} weight={'medium'}>
@@ -145,6 +147,10 @@ export default function Order () {
 										</Typography>
 									</div>
 								</div>
+								<Tab
+									tabList={deliveryMethod.tabList}
+									tabContList={deliveryMethod.tabContList}
+								/>
 							</S.ContBox>
 							{/* CASE: 오늘 드림 및 픽업 (end) */}
 							<S.ContBox>
