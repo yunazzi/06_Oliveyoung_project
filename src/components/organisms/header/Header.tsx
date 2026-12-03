@@ -47,7 +47,7 @@ export const Header = () => {
 					<div className="menu-area">
 						<Button type='text' size='sm' text='오늘드림™' iconStart={'today-delivery'} />
 						<Button type='text' size='sm' text='올영매장' />
-						<Button type='text' size='sm' text='장바구니' />
+						<Button as={Link} to={'/order'} type='text' size='sm' text='장바구니' />
 					</div>
 				</S.HeaderInner>
 			</S.HeaderWrap>

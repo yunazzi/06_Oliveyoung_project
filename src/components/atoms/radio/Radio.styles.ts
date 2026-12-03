@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const Radio = styled.span`
 	position: relative;
 	display: inline-block;
-	font-size: 0;
+	//font-size: 0;
 	vertical-align: top;
 	min-height: 22px;
 	
@@ -17,29 +17,41 @@ export const Radio = styled.span`
 		clip: rect(0, 0, 0, 0);
 		border: 0;
 		
-		& label {
-			padding-left: 22px;
-			min-height: 22px;
+		&:checked {
+			+ label {
+				&::after {
+					background: var(--color-common-black);
+					width: 12px;
+					height: 12px;
+					left: 6px;
+				}
+			}
+		}
+		
+		+ label {
+			display: flex;
+    		align-items: center;
+			padding-left: 24px;
+			min-height: 24px;
 			
-			display: inline-block;
 			position: relative;
 			cursor: pointer;
-			vertical-align: top;
 			
 			&::before {
 				background: var(--color-common-white);
-				border: 1px solid var(--color-gray-800);
+				border: 1px solid var(--color-gray-400);
+				width: 18px;
+				height: 18px;
+				left: 3px;
 			}
 			
 			&::before, &::after {
-				border-radius: 22px;
+				border-radius: 24px;
 				content: "";
 				display: inline-block;
 				position: absolute;
-				left: 0;
 				top: 50%;
-				width: 22px;
-				height: 22px;
+				
 				transform: translateY(-50%);
 				text-align: center;
 				box-sizing: border-box;

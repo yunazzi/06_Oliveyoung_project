@@ -11,4 +11,4 @@ export * from './paymentList.ts';
 export * from './extendedList.ts';
 export * from './orderInfoData.tsx';
 export * from './asideData.tsx';
-export * from './deliveryMethod.ts';
+export * from './deliveryMethod.tsx';

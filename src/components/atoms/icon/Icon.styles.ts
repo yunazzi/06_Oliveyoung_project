@@ -4,6 +4,7 @@ type StyledProps = {
     $name: string;
     $opacity?: number;
 	$size?: 'sm' | 'md' | 'xl' | 'auto' ;
+	$isButton?: boolean;
 };
 
 const sizeStyles = {
@@ -32,8 +33,9 @@ export const Icon = styled.span<StyledProps>`
 			mask-position: center;
 		`;
 	}}
-	cursor: ${({ onClick }) => (onClick ? 'pointer' : 'default')};
+	//cursor: ${({ onClick }) => (onClick ? 'pointer' : 'default')};
 	transition: transform 0.1s ease;
+	cursor: pointer;
 	
 	width: ${({$size = 'md'}) => sizeStyles[$size]};
 	height: ${({$size = 'md'}) => sizeStyles[$size]};

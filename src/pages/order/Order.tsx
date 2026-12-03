@@ -2,7 +2,7 @@ import {
 	Layout, Typography, BreadCrumbs,
 	PageTitle, Table, SelectBox,
 	Button, Tag, FoldingBox, FormList, Box, CheckBox,
-	ProdItem, PayMethod, Tab,
+	ProdItem, PayMethod, Tab, Icon,
 } from "@/components";
 
 import React from "react";
@@ -141,10 +141,14 @@ export default function Order () {
 										</Typography>
 									</Typography>
 									<div className="right-area">
-										<Typography variant={'subTitle'} weight={'medium'}>
+										<Typography className={'delivery-method'} variant={'subTitle'} weight={'medium'}>
 											배송비
-											<span>0원</span>
+											<Typography as={'span'} variant={'subTitle'} weight={'bold'}>
+												<span className={'val'}>0</span>
+												<span className={'unit'}>원</span>
+											</Typography>
 										</Typography>
+										<Icon name={'question'} size={'md'} iconColor={'gray500'} isButton className={'ml-8'}/>
 									</div>
 								</div>
 								<Tab
@@ -181,7 +185,7 @@ export default function Order () {
 							</S.ContBox>
 							<S.ContBox>
 								<div className="cont-title pb-8 mb-16">
-									<Typography className={'apply-coupon'} variant={'title'} weight={'bold'}>
+									<Typography variant={'title'} weight={'bold'}>
 										쿠폰 할인 정보
 										<Typography as={'span'} variant={'subTitle'} weight={'semiBold'} color={'gray700'}>적용 가능 2개</Typography>
 									</Typography>

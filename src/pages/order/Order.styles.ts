@@ -16,17 +16,28 @@ export const OrderWrap = styled.div`
 	
 	.cont-title {
         display: flex;
+		align-items: center;
 		border-bottom: 1px solid var(--color-gray-300);
-        
-        .right-area {
-            margin-left: auto;
-        }
 		
-		.apply-coupon {
-			display: flex;
-			align-items: center;
-			gap: 8px;
+		> div {
+			&:first-of-type {
+				&:has(span) {
+					display: flex;
+					align-items: center;
+					gap: 8px;
+				}
+			}
 		}
+		
+        .right-area {
+			display: flex;
+            margin-left: auto;
+			
+			.delivery-method {
+				display: flex;
+				gap: 4px;
+			}
+        }
 	}
 `;
 

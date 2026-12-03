@@ -16,8 +16,8 @@ export const TextList = ({
 }:Props) => {
 	return (
 		<S.TextList className={'info-text-list'} $type={type}>
-			{textList.map((item) => (
-				<li className={`${type}-text info-text-item`}>
+			{textList.map((item, idx) => (
+				<li className={`${type}-text info-text-item`} key={idx}>
 					<Typography variant={'caption'} color={'gray700'}>
 						{item.text}
 					</Typography>

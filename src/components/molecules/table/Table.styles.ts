@@ -28,11 +28,45 @@ export const Table = styled.table<StyledProps>`
 		? css`
 			/* thead가 있을 경우 */
 			thead th {
-				background: #f5f5f5;
-				border-bottom: 1px solid #ccc;
+				background: var(--color-gray-200);
+				height: 56px;
+				
+				&:first-of-type {
+					border-radius: 12px 0 0 0;
+				}
+				
+				&:last-of-type {
+					border-radius: 0 12px 0 0;
+				}
 			}
-			tbody td {
-				text-align: center;
+			tbody {
+				th {
+					border-bottom: 1px solid var(--color-gray-300);
+				}
+				
+				tr {
+					&:last-of-type {
+						th, td {
+							border: 0;
+						}
+					}
+					
+					th {
+						font-size: var(--text-sub-title);
+						line-height: var(--text-sub-title--line-height);
+						letter-spacing: var(--text-sub-title--letter-spacing);
+						font-weight: var(--font-weight-medium);
+						color: var(--color-common-black);
+					}
+					
+					td {
+						text-align: center;
+						height: 56px;
+						border-bottom: 1px solid var(--color-gray-300);
+						color: var(--color-gray-500);
+					}
+				}
+				
 			}
 		` : css `
 			/* thead가 없을 경우 */

@@ -22,6 +22,7 @@ export const RecentlyViewedProd = styled.div`
 	height: 384px;
 	border-radius: 16px;
 	padding: 12px;
+	border: 1px solid var(--color-gray-100);
 	
 	.img-area {
 		width: 96px;

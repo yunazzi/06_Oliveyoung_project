@@ -1,5 +1,6 @@
 import * as S from './Table.styles.ts';
-import type {ReactNode} from "react";
+import React from "react";
+import {Typography} from "@/components";
 
 type Props = {
 	type?: 'col' | 'row';
@@ -20,13 +21,13 @@ export type Thead = {
 }
 
 export type Tbody = {
-	text?: ReactNode;
+	text?: React.ReactNode;
 	td?: Td[];
 	paddingTop?: number;
 }
 
 export type Td = {
-	text?: ReactNode;
+	text?: React.ReactNode;
 }
 
 export const Table = ({
@@ -50,7 +51,11 @@ export const Table = ({
 				<thead>
 					<tr>
 						{thead.map((item, idx) => (
-							<th key={idx} scope="col">{item.text}</th>
+							<th key={idx} scope="col">
+								<Typography variant={'subTitle'} weight={'medium'} color={'gray800'}>
+									{item.text}
+								</Typography>
+							</th>
 						))}
 					</tr>
 				</thead>
