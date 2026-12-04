@@ -1,5 +1,5 @@
 import * as S from './Tab.styles';
-import React from "react";
+import React, {useState} from "react";
 
 type Props = {
 	tabList?: tabsOptions[];
@@ -18,22 +18,26 @@ export const Tab = ({
 	tabList = [],
 	tabContList= [],
 }:Props) => {
+	const [activeIndex, setActiveIndex] = useState(0);
+
 	return (
 		<S.TabWrap>
 			{/* tabs */}
 			<ul className="tabs">
-				{tabList.map((item,idx) => (
-					<li className="tab-item" key={idx}>
+				{tabList.map((item, idx) => (
+					<li
+						className={`tab-item ${activeIndex === idx ? 'active' : ''}`}
+						key={idx}
+						onClick={() => setActiveIndex(idx)}
+					>
 						<span className="tab-text">{item.text}</span>
 					</li>
 				))}
 			</ul>
 			{/* tab-content */}
-			{tabContList.map((item,idx) => (
-				<div className="tab-content" id={`tab-content-${idx}`} key={idx}>
-					{item.children}
-				</div>
-			))}
+			<div className="tab-content">
+				{tabContList[activeIndex]?.children}
+			</div>
 		</S.TabWrap>
 	)
 }

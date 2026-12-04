@@ -141,6 +141,7 @@ export default function Order () {
 										</Typography>
 									</Typography>
 									<div className="right-area">
+										{/* CASE1: 오늘드림*/}
 										<Typography className={'delivery-method'} variant={'subTitle'} weight={'medium'}>
 											배송비
 											<Typography as={'span'} variant={'subTitle'} weight={'bold'}>
@@ -148,6 +149,8 @@ export default function Order () {
 												<span className={'unit'}>원</span>
 											</Typography>
 										</Typography>
+										{/* CASE2: 픽업*/}
+										{/*<Typography className={'delivery-method'} variant={'subTitle'} weight={'medium'}>픽업무료</Typography>*/}
 										<Icon name={'question'} size={'md'} iconColor={'gray500'} isButton className={'ml-8'}/>
 									</div>
 								</div>

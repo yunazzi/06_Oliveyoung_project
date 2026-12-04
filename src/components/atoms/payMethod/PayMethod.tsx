@@ -59,6 +59,7 @@ export const PayMethod = ({
                                 </Typography>
                                 <TextList
                                     textList={item.textList}
+                                    color={'gray700'}
                                 />
                             </div>
                         ))}
