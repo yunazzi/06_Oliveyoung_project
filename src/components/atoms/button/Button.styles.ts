@@ -80,6 +80,10 @@ export const Button = styled.button<StyledProps>`
 		width: 100px;
 	}
 	
+	&.full {
+		width: 100%;
+	}
+	
 	${({ $type, $status = 'def' }) => {
     if ($type === 'text') return 'background: none; border: none;';
 
