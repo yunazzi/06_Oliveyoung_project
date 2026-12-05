@@ -13,6 +13,7 @@ export const colorClass = {
 	coral500: 'text-brand-coral-500',
 	green500: 'text-brand-green-500',
 	green600: 'text-brand-green-600',
+	red: 'text-accent-red',
 } as const;
 
 export type Color = keyof typeof colorClass;

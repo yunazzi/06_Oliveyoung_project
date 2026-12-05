@@ -33,9 +33,37 @@ export const pickupBefore = styled.div`
 	}
 `;
 
-export const pickupIs = styled.div`
-	
-`;
-export const pickupOos = styled.div`
-	
+export const pickupStock = styled.div`
+	.pickup-info-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        
+        .store-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            
+            .store-name {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+            
+            .right-area {
+                margin-left: auto;
+            }
+        }
+        
+        .stock-info {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .address-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
 `;

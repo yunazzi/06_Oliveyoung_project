@@ -1,4 +1,4 @@
-import {Box, Button, Radio, Table, Tag, TextList, Typography} from "@/components";
+import {Box, Button, Icon, Radio, Table, Tag, TextList, Typography} from "@/components";
 import * as S from './deliveryMethod.styles.tsx';
 
 const todayDeliverTable = {
@@ -91,47 +91,64 @@ export const deliveryMethod = {
 		},
 		{
 			children:
-			<S.pickupContWrap>
-				{/* CASE1 : 픽업매장 설정전 */}
-				<S.pickupBefore>
-					<Box>
-						<div className="left-area">
-							<Typography variant={'subTitle'} weight={'semiBold'}>픽업할 매장을 선택해 주세요</Typography>
-							<Typography color={'gray600'}>매장마다 주문 상품의 픽업 가능 여부를 확인할 수 있어요.</Typography>
+				<S.pickupContWrap>
+					{/* CASE1 : 픽업매장 설정전 (start) */}
+					<S.pickupBefore>
+						<Box>
+							<div className="left-area">
+								<Typography variant={'subTitle'} weight={'semiBold'}>픽업할 매장을 선택해 주세요</Typography>
+								<Typography color={'gray600'}>매장마다 주문 상품의 픽업 가능 여부를 확인할 수 있어요.</Typography>
+							</div>
+							<Button type={'solid'} text={'매장선택'} color={'white'} textVariant={'body'}
+							        className={'right-area'}/>
+						</Box>
+					</S.pickupBefore>
+					{/* CASE1 : 픽업매장 설정전 (end) */}
+					<S.pickupStock>
+						<div className="pickup-info-box">
+							<div className="store-info">
+								<Tag type={'outline'} color={'green'}>픽업 매장</Tag>
+								<div className="store-name">
+									<Typography variant={'subTitle'} weight={'bold'}>구리수택사거리점</Typography>
+									<Typography weight={'medium'} color={'gray600'}>1.2km</Typography>
+								</div>
+								<div className="right-area">
+									<Button type='text' size='xs' text='변경' iconEnd={'right-arrow'} color={'gray700'} iconColor={'gray700'} />
+								</div>
+							</div>
+							<div className="stock-info">
+								{/* CASE2 : 픽업매장 설정(재고있음) (start) */}
+								<Icon name={'pickup'} iconColor={'green500'} />
+								<Typography weight={'semiBold'} color={'green500'}>
+									4개 상품 모두 픽업 가능
+								</Typography>
+								{/* CASE2 : 픽업매장 설정(재고있음) (end) */}
+								{/* CASE3 : 픽업매장 설정(재고없음) (start) */}
+								<Icon name={'pickup'} iconColor={'red'} />
+								<Typography weight={'semiBold'} color={'red'}>
+									1개 상품 재고 부족
+								</Typography>
+								{/* CASE3 : 픽업매장 설정(재고없음) (end) */}
+							</div>
+							<div className="address-info">
+								<Typography weight={'medium'} color={'gray900'}>
+									경기도 구리시 검배로 35
+								</Typography>
+								<Typography weight={'medium'} color={'gray600'}>
+									평일 10:00 - 22:30 | 토요일 10:00 - 22:30 | 공휴일 10:00 - 22:30
+								</Typography>
+							</div>
 						</div>
-						<Button type={'solid'} text={'매장선택'} color={'white'} textVariant={'body'} className={'right-area'} />
+					</S.pickupStock>
+
+					<Box className={'mt-16'}>
+						<TextList
+							textList={textList}
+							color={'gray800'}
+							weight={'medium'}
+						/>
 					</Box>
-				</S.pickupBefore>
-				{/* CASE2 : 픽업매장 설정(재고있음) */}
-				<S.pickupIs>
-					<div className="pickup-info-box">
-						<div className="store-info">
-							<Tag type={'outline'} color={'green'}>픽업 매장</Tag>
-							<Typography variant={'subTitle'} weight={'bold'}>구리수택사거리점</Typography>
-							<Typography weight={'medium'} color={'gray600'}>1.2km</Typography>
-						</div>
-						<div className="stock-info">
-
-						</div>
-						<div className="address-info">
-							<Typography weight={'medium'} color={'gray900'}>경기도 구리시 건원대로 76번길 39 (인창동, 인창 2단지 주공아파트), 204-1103</Typography>
-							<Typography weight={'medium'} color={'gray600'}>공동현관 출입 방법 | 자유 출입 가능</Typography>
-						</div>
-					</div>
-				</S.pickupIs>
-				{/* CASE3 : 픽업매장 설정(재고없음) */}
-				<S.pickupOos>
-
-				</S.pickupOos>
-
-				<Box className={'mt-16'}>
-					<TextList
-						textList={textList}
-						color={'gray800'}
-						weight={'medium'}
-					/>
-				</Box>
-			</S.pickupContWrap>
+				</S.pickupContWrap>
 		}
 	]
 }
