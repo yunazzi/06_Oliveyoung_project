@@ -9,12 +9,35 @@ const sizeStyles = {
     lg: '1156px',
 };
 
+export const DialogWrap = styled.div`
+    position: absolute;
+    inset: 0;
+    z-index: 111;
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    .dimmed {
+        background-color: var(--color-gray-900);
+        opacity: 0.3;
+        z-index: 99;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+    }
+`;
+
 export const Dialog = styled.div<StyledProps>`
     position: relative;
     background: var(--color-common-white);
     width: ${({$size = 'md'}) => sizeStyles[$size]};
-    border: 1px solid var(--color-common-black);
     border-radius: 16px;
+    max-height: calc(100vh - 120px);
+    z-index: 100;
     
     .dialog-header {
         text-align: center;
@@ -23,7 +46,11 @@ export const Dialog = styled.div<StyledProps>`
     
     .dialog-body {
         padding-top: 16px;
-        margin-bottom: 20px;
+        flex: 1 1 auto;
+        //overflow-y: auto;
+        //overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
         
         .dialog-inner {
             padding: 0 16px;
@@ -32,7 +59,9 @@ export const Dialog = styled.div<StyledProps>`
     }
     
     .dialog-footer {
+        position: relative;
         padding: 0 16px 16px;
+        margin-top: 20px;
         
         .btn-wrap {
             display: flex;

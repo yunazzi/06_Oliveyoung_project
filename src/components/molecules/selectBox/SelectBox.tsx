@@ -1,10 +1,16 @@
 import * as S from './SelectBox.styles.ts';
 import {useEffect, useRef, useState} from "react";
-// import {Icon} from "@/components";
+import {GoodsGroup, Tag, ThumbBox, Typography} from "@/components";
+import type {TagData} from "@/components/molecules/prodUnit/ProdUnit.tsx";
 
 export type SelectOption = {
 	label?: string;
 	value?: string;
+	thumbImg?: string;
+	tagName?: string;
+	percent?: number;
+	current?: number;
+	tags?: TagData[];
 }
 
 type Props = {
@@ -67,7 +73,32 @@ export const SelectBox = ({
 								className={idx === selectedIdx ? 'is-selected' : ''}
 								onClick={() => handleSelect(idx)}
 							>
-								{item.label}
+								{/* 옵션변경 컨텐츠 */}
+								{item.thumbImg ? (
+									<S.SelectOptionBox>
+										<div className="thumb-box">
+											<ThumbBox key={idx} size={'xxxs'} thumbImg={item.thumbImg} thumbAlt={item.label}/>
+										</div>
+										<div className="info-box">
+											<Typography weight={'medium'}>{item.label}</Typography>
+											<div className="unit-box">
+												<GoodsGroup
+													percent={item.percent}
+													percentVar={'subTitle'}
+													currentVal={item.current}
+													currentVar={'subTitle'}
+												/>
+													{item.tags?.map((t) => (
+														<Tag key={t.text} size={'sm'} color={t.color} type={t.type}>
+															{t.text}
+														</Tag>
+													))}
+											</div>
+										</div>
+									</S.SelectOptionBox>
+								):(
+									<Typography weight={'medium'}>{item.label}</Typography>
+								)}
 							</li>
 						))}
 					</ul>

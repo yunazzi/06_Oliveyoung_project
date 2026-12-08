@@ -23,13 +23,17 @@ export const GoodsGroup = ({
 }:Props) => {
 	return (
 		<S.GoodsGroup className="prod-price">
-			<Typography as={'span'} className={'price-group origin'} variant={originVar} weight={'medium'} color={'gray500'}>
-				<span className="val">{comma(originVal)}</span>
-				<span className="unit">원</span>
-			</Typography>
-			<Typography as={'span'} className={'percent'} variant={percentVar} weight={'bold'} color={'coral600'}>
-				{percent}%
-			</Typography>
+			{originVar &&
+				<Typography as={'span'} className={'price-group origin'} variant={originVar} weight={'medium'} color={'gray500'}>
+					<span className="val">{comma(originVal)}</span>
+					<span className="unit">원</span>
+				</Typography>
+			}
+			{percent &&
+				<Typography as={'span'} className={'percent'} variant={percentVar} weight={'bold'} color={'coral600'}>
+					{percent}%
+				</Typography>
+			}
 			<Typography as={'span'} className={'price-group'} variant={currentVar} weight={'bold'}>
 				<span className="val">{comma(currentVal)}</span>
 				<span className="unit">원</span>

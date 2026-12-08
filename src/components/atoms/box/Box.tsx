@@ -15,7 +15,7 @@ export const Box = ({
     className,
 }:Props) => {
     return (
-        <S.Box $size={size} $type={type} className={className}>
+        <S.Box $size={size} $type={type} className={`box-wrap ${className}`}>
             {children}
         </S.Box>
     )

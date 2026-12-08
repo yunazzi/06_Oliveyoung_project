@@ -11,6 +11,7 @@ type Props = {
 	opacity?: number;
 	className?: string;
 	size?: 'sm' | 'md' | 'xl' | 'auto' ; // 20 | 24 | 40 | auto
+	disabled?: boolean;
 }
 
 export const Icon = ({
@@ -22,6 +23,7 @@ export const Icon = ({
 	opacity,
 	className,
 	size= 'sm',
+	disabled,
 }:Props) => {
 	return(
 		<S.Icon
@@ -31,6 +33,7 @@ export const Icon = ({
 			onClick={onClick}
 			className={`${className} ${colorClass[iconColor]}`}
 			$size={size}
+			disabled={disabled}
 		>
 			{offscreen && <span className='sr-only'>{offscreen}</span>}
 		</S.Icon>

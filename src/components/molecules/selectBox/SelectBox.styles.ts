@@ -19,7 +19,7 @@ export const SelectBox = styled.div<StyledProps>`
         background: var(--color-common-white);
         border: 1px solid ${({ $open }) => ($open ? 'var(--color-gray-900)' : 'var(--color-gray-300)')};
         border-radius: ${({ $type }) => ($type === 'def' ? '12px' : '8px')};
-        overflow: hidden;
+        //overflow: hidden;
     }
 
     .select-btn {
@@ -52,17 +52,50 @@ export const SelectBox = styled.div<StyledProps>`
         list-style: none;
         max-height: 240px;
         overflow-y: auto;
+        
+        li {
+            cursor: pointer;
+            color: var(--color-gray-900);
+            
+            ~ li {
+                padding-top: 12px;
+            }
+            
+            [class^="text-"]:hover {
+                font-weight: var(--font-weight-bold);
+            }
+            
+            &:has(.thumb-box) {
+                padding-top: 16px;
+                
+                ~ li {
+                    margin-top: 16px;
+                    padding-top: 16px;
+                    border-top: 1px solid var(--color-gray-200);
+                }
+            }
+        }
     }
+`;
 
-    .select-list li {
-		+ li {
-			padding-top: 12px;
-		}
-        cursor: pointer;
-        color: var(--color-gray-900);
-    }
-
-    .select-list li:hover {
-        font-weight: var(--font-weight-bold);
+export const SelectOptionBox = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    
+    .info-box {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        
+        .prod-price {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .unit-box {
+            display: flex;
+            gap: 4px;
+        }
     }
 `;

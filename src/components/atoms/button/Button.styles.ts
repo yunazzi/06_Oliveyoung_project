@@ -80,6 +80,10 @@ export const Button = styled.button<StyledProps>`
 		width: 100px;
 	}
 	
+	&.w200 {
+		width: 200px;
+	}
+	
 	&.full {
 		width: 100%;
 	}

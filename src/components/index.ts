@@ -13,6 +13,7 @@ export {Radio} from "@/components/atoms/radio/Radio.tsx";
 export {PayMethod} from "@/components/atoms/payMethod/PayMethod.tsx";
 export {CheckBox} from "@/components/atoms/checkBox/CheckBox.tsx";
 export {TextList} from "@/components/atoms/textList/TextList.tsx";
+export {Stepper} from "@/components/atoms/stepper/Stepper.tsx";
 
 // molecules
 export {SearchBox} from '@/components/molecules/searchBox/SearchBox.tsx';
