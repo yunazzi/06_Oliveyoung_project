@@ -2,6 +2,9 @@ import styled from "styled-components";
 
 export const Popup = styled.div`
 	.sample-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
 		padding: 30px;
 	}
 `;
@@ -22,6 +25,20 @@ export const OptionChangePopup = styled.div`
 				}
 				color: var(--color-brand-coral-600);
 			}
+		}
+	}
+`;
+
+export const DeliveryChangePopup = styled.div`
+	.delivery-prod-list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		
+		.delivery-prod-item {
+			display: flex;
+			gap: 12px;
+			align-items: center;
 		}
 	}
 `;

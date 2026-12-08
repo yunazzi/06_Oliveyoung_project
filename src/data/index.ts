@@ -15,3 +15,4 @@ export * from './deliveryMethod.tsx';
 
 // dialog
 export * from './dialogData.ts';
+export * from './deliveryProdList.ts'
