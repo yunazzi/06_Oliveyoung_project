@@ -7,6 +7,12 @@ export const Popup = styled.div`
 		gap: 20px;
 		padding: 30px;
 	}
+	
+	.delivery-method-change-list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
 `;
 
 export const OptionChangePopup = styled.div`
@@ -41,4 +47,8 @@ export const DeliveryChangePopup = styled.div`
 			align-items: center;
 		}
 	}
+`;
+
+export const MyCouponPopup = styled.div`
+	
 `;

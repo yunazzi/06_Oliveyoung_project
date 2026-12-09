@@ -55,6 +55,11 @@ const colorStyles = {
 			border: 'var(--color-gray-300)',
 			color: 'var(--color-gray-900)',
 		},
+		red: {
+			bg: 'transparent',
+			border: 'var(--color-brand-coral-600)',
+			color: 'var(--color-brand-coral-600)'
+		}
 	},
 } as const;
 

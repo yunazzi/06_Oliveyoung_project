@@ -1,10 +1,10 @@
-import styled from "styled-components";
+import styled, {css} from "styled-components";
 
-export const TabWrap = styled.div`
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	
+type StyledProps = {
+	$type?: 'toggle' | 'box';
+}
+
+const toggleStyles = css`
 	.tabs {
 		display: flex;
 		align-items: center;
@@ -38,4 +38,46 @@ export const TabWrap = styled.div`
 			}
 		}
 	}
+`;
+
+const boxStyles = css`
+	.tabs {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		
+		.tab-item {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			
+			height: 36px;
+			padding: 8px;
+			border-radius: 8px;
+			border: 1px solid var(--color-gray-300);
+			background: var(--color-common-white);
+			color: var(--color-gray-900);
+			box-sizing: border-box;
+			
+			.tab-text {
+				padding: 0 7px;
+				line-height: 20px;
+			}
+			
+			&.active {
+				border: 1px solid var(--color-common-black);
+				background: var(--color-common-black);
+				color: var(--color-common-white);
+			}
+		}
+	}
+`;
+
+export const TabWrap = styled.div<StyledProps>`
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	
+	${({$type}) => ($type === 'toggle' ? toggleStyles : boxStyles )}
+	
 `;

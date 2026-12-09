@@ -67,6 +67,14 @@ export const Dialog = styled.div<StyledProps>`
             display: flex;
             gap: 12px;
         }
+        
+        .delivery-method-change-list {
+            margin-bottom: 20px;
+            
+            .btn-wrap {
+                margin-bottom: 12px;
+            }
+        }
     }
     
     .dialog-close {

@@ -28,6 +28,7 @@ export {InputBox} from "@/components/molecules/inputBox/InputBox.tsx";
 export {FormList} from "@/components/molecules/formList/FormList.tsx";
 export {ProdItem} from "@/components/molecules/prodItem/ProdItem.tsx";
 export {Tab} from "@/components/molecules/tab/Tab.tsx";
+export {CouponItems} from "@/components/molecules/couponItem/couponItem.tsx";
 
 // organisms
 export {Header} from '@/components/organisms/header/Header.tsx';

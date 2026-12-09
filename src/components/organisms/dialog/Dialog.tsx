@@ -6,6 +6,7 @@ type Props = {
     size?: 'md' | 'lg'; // md - 580 | lg - 1156
     title?: string;
     bodyChildren?: React.ReactNode;
+    footerChildren?: React.ReactNode;
     confirm?: string;
     cancel?: string;
     cancelIcon?: string;
@@ -17,6 +18,7 @@ export const Dialog = ({
     size = 'md',
     title,
     bodyChildren,
+    footerChildren,
     confirm,
     cancel,
     cancelIcon,
@@ -41,6 +43,7 @@ export const Dialog = ({
                 </div>
 
                 <div className="dialog-footer">
+                    {footerChildren}
                     <div className="btn-wrap">
                         {cancel && (
                             <Button
@@ -65,15 +68,15 @@ export const Dialog = ({
                             onClick={handleClose}
                         />
                     </div>
-                </div>
+                    </div>
 
-                <Icon
-                    name={'close'}
-                    size={'md'}
-                    className={'dialog-close'}
-                    isButton
-                    onClick={handleClose}
-                />
+                    <Icon
+                        name={'close'}
+                        size={'md'}
+                        className={'dialog-close'}
+                        isButton
+                        onClick={handleClose}
+                    />
             </S.Dialog>
 
             <div className="dimmed"></div>

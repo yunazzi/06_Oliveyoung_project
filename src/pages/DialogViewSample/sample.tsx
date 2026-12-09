@@ -1,10 +1,21 @@
 import {Dialog} from "@/components/organisms/dialog/Dialog.tsx";
-import {Box, Button, GoodsGroup, SelectBox, Stepper, ThumbBox, Typography} from "@/components";
-import {ProdSelect, deliveryProdList} from "@/data";
+import {
+    Box,
+    Button,
+    CheckBox,
+    GoodsGroup,
+    PayMethod,
+    SelectBox,
+    Stepper,
+    Tab,
+    ThumbBox,
+    Typography
+} from "@/components";
+import {ProdSelect, deliveryProdList, deliveryTypeList, myCoupon} from "@/data";
 import * as D from './sample.styles.ts';
 import {useState} from "react";
 
-type PopupType = 'option' | 'delivery' | null;   // null = 다 닫힘
+type PopupType = 'option' | 'delivery' | 'coupon' | null;   // null = 다 닫힘
 
 export default function Sample () {
     const [openDialog, setOpenDialog] = useState<PopupType>(null);
@@ -27,9 +38,16 @@ export default function Sample () {
                     text={'배송방법 변경 팝업'}
                     onClick={() => setOpenDialog('delivery')}
                 />
+                <Button
+                    type={'solid'}
+                    color={'white'}
+                    className={'w200'}
+                    text={'보유 쿠폰 팝업'}
+                    onClick={() => setOpenDialog('coupon')}
+                />
             </div>
 
-            {/* Dialog */}
+            {/* 옵션 변경 팝업 */}
             <Dialog
                 title={'옵션 변경'}
                 confirm={'변경'}
@@ -50,6 +68,8 @@ export default function Sample () {
                     </D.OptionChangePopup>
                 }
             />
+
+            {/* 배송방법 변경 팝업 */}
             <Dialog
                 title={'배송방법 변경'}
                 confirm={'변경'}
@@ -80,6 +100,33 @@ export default function Sample () {
                             ))}
                         </ul>
                     </D.DeliveryChangePopup>
+                }
+                footerChildren={
+                    <div className="delivery-method-change-list">
+                        <PayMethod paymentList={deliveryTypeList}></PayMethod>
+                         <CheckBox
+                            id={'todayDelivery'}
+                            text={'오늘드림 장바구니에도 담아둘래요'}
+                            color={'gray800'}
+                        />
+                    </div>
+                }
+            />
+
+            {/* 보유 쿠폰 팝업 */}
+            <Dialog
+                title={'보유 쿠폰'}
+                confirm={'2,000원 적용하기 (1)'}
+                isOpen={openDialog === 'coupon'}
+                handleClose={closeDialog}
+                bodyChildren={
+                    <D.MyCouponPopup>
+                        <Tab
+                            type={'box'}
+                            tabList={myCoupon.tabList}
+                            tabContList={myCoupon.tabContList}
+                        />
+                    </D.MyCouponPopup>
                 }
             />
         </D.Popup>

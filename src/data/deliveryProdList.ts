@@ -1,5 +1,6 @@
 import thumbImg01 from "@/assets/thumb-img01.png";
 import thumbImg02 from "@/assets/thumb-img02.png";
+import type {paymentOptions} from "@/components/atoms/payMethod/PayMethod.tsx";
 
 export type DeliveryProd  = {
 	thumbImg?: string;
@@ -26,4 +27,9 @@ export const deliveryProdList: DeliveryProd [] = [
         thumbImg: thumbImg02,
         title: 'NCT WISH(엔시티 위시) CLIP PIN'
     }
+];
+
+export const deliveryTypeList: paymentOptions[] = [
+	{text: '일반배송'},
+	{text: '픽업'},
 ]

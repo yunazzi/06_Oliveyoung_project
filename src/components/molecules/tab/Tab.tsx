@@ -4,6 +4,7 @@ import React, {useState} from "react";
 type Props = {
 	tabList?: tabsOptions[];
 	tabContList?: tabContOptions[];
+	type?: 'toggle' | 'box';
 };
 
 export type tabsOptions = {
@@ -17,11 +18,12 @@ export type tabContOptions = {
 export const Tab = ({
 	tabList = [],
 	tabContList= [],
+	type = 'toggle',
 }:Props) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 
 	return (
-		<S.TabWrap>
+		<S.TabWrap $type={type}>
 			{/* tabs */}
 			<ul className="tabs">
 				{tabList.map((item, idx) => (
