@@ -41,6 +41,11 @@ export const CouponList = styled.ul`
 				display: flex;
 				gap: 8px;
 				margin-top: 12px;
+				
+				.period {
+					display: flex;
+					gap: 4px;
+				}
 			}
 		}
 	}

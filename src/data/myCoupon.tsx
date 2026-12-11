@@ -5,23 +5,29 @@ const couponList = [
 		title: '[APP]맞춤형 광고 동의 2천원 쿠폰',
 		require: '30,000원 이상 결제시 사용 가능',
 		unit: 2000,
-		dDay: 31,
-		period: '2026.09.22 - 2026.10.22',
+		period: {
+			start: '2026.12.03',
+			end: '2026.12.22'
+		},
 		isApp: true,
 	},
 	{
 		title: '[9월 PINK] 4만원 이상 2천원 할인',
 		require: '30,000원 이상 결제시 사용 가능',
 		unit: 2000,
-		dDay: 31,
-		period: '2026.09.22 - 2026.10.22'
+		period: {
+			start: '2026.12.01',
+			end: '2026.12.22'
+		},
 	},
 	{
 		title: '신규가입 쿠폰',
 		require: '10,000원 이상 결제시 사용 가능',
 		unit: 3000,
-		dDay: 31,
-		period: '2026.09.22 - 2026.10.22'
+		period: {
+			start: '2026.12.01',
+			end: '2026.12.22'
+		},
 	}
 ]
 

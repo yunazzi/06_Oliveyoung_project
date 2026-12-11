@@ -1,13 +1,17 @@
 import * as S from './couponItem.styles.ts';
 import {CheckBox, Tag, Typography} from "@/components";
 import {comma} from "@/utils/numFormat/format.ts";
+import {getDDayLabel} from "@/utils/date/getDay.ts";
+
 
 export type couponOptions = {
 	title?: string;
 	require?: string;
 	unit?: number;
-	dDay?: number;
-	period?: string;
+	period: {
+		start: string;
+		end: string
+	}
 	isApp?: boolean;
 };
 
@@ -21,7 +25,7 @@ export const CouponItems = ({
 	return (
 		<S.CouponList>
 			{couponList.map((coupon,idx) => (
-				<li className="coupon-item">
+				<li className="coupon-item" key={`coupon${idx}`}>
 					<CheckBox id={`couponCheck${idx}`}/>
 					<div className="info-box">
 						<div className="title-wrap">
@@ -41,10 +45,16 @@ export const CouponItems = ({
 						</Typography>
 						<div className="date-wrap">
 							<Typography color={'green600'} className={'dDay'}>
-								{`D-${coupon.dDay}`}
+								{getDDayLabel(coupon.period.end)}
 							</Typography>
 							<Typography color={'gray600'} className={'period'}>
-								{coupon.period}
+								<span className="start">
+									{coupon.period.start}
+								</span>
+								-
+								<span className="end">
+									{coupon.period.end}
+								</span>
 							</Typography>
 						</div>
 					</div>
