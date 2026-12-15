@@ -40,12 +40,17 @@ export const DeliveryChangePopup = styled.div`
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
+		overflow-y: auto;
 		
 		.delivery-prod-item {
 			display: flex;
 			gap: 12px;
 			align-items: center;
 		}
+	}
+	
+	.delivery-method-change-list {
+		margin-top: 20px;
 	}
 `;
 

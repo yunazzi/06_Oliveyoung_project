@@ -13,10 +13,39 @@ export const CouponList = styled.ul`
 		border-radius: 12px;
 		padding: 16px;
 		
+		.click-area {
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			cursor: pointer;
+		}
+		
+		&:has(input:checked) {
+		   border-color: var(--color-common-black);
+		}
+		
+		&.disabled {
+			background: var(--color-gray-100);
+			border: 1px solid var(--color-gray-200);
+			color: var(--color-gray-500);
+			
+			.click-area {
+				pointer-events: none
+		   	}
+			
+			.title-wrap * {
+				color: var(--color-gray-500);
+			}
+			
+			.ui-chk {
+				.ui-input + label::before {
+					background: var(--color-gray-100);
+				}
+			}
+		}
+		
 		.ui-chk {
 			position: absolute;
-			//inset: 0;
-			//background: var(--color-brand-coral-600);
 		}
 		
 		.info-box {
@@ -46,6 +75,12 @@ export const CouponList = styled.ul`
 					display: flex;
 					gap: 4px;
 				}
+			}
+			
+			.tag-wrap {
+				position: absolute;
+				bottom: 16px;
+				right: 16px;
 			}
 		}
 	}

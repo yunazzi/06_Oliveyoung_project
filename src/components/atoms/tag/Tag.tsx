@@ -15,7 +15,7 @@ export const Tag = ({
 	children,
 }:Props) => {
 	return(
-		<S.Tag $size={size} $type={type} $color={color}>
+		<S.Tag $size={size} $type={type} $color={color} className={'tag-wrap'}>
 			{children}
 		</S.Tag>
 	)

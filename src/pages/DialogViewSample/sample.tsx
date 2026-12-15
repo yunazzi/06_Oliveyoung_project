@@ -103,11 +103,12 @@ export default function Sample () {
                 }
                 footerChildren={
                     <div className="delivery-method-change-list">
-                        <PayMethod paymentList={deliveryTypeList}></PayMethod>
-                         <CheckBox
+                        <PayMethod paymentList={deliveryTypeList} />
+                        <CheckBox
                             id={'todayDelivery'}
                             text={'오늘드림 장바구니에도 담아둘래요'}
                             color={'gray800'}
+                            checked
                         />
                     </div>
                 }
