@@ -2,6 +2,7 @@ import styled, {css} from "styled-components";
 
 type StyledProps = {
 	$type?: 'dash' | 'dot';
+	$color?: string;
 };
 
 export const TextList = styled.ul<StyledProps>`
@@ -46,10 +47,10 @@ export const TextList = styled.ul<StyledProps>`
 					top: 50%;
 					transform: translateY(-50%);
 					content: "";
-					width: 3px;
-					height: 3px;
+					width: 2px;
+					height: 2px;
 					border-radius: 50%;
-					background-color: var(--color-gray-700);
+					background-color: currentColor;
 				}
 			}
 		`

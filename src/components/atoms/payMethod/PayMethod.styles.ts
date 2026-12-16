@@ -34,11 +34,11 @@ export const PayMethodList = styled.ul<{ $hasBenefit: boolean }>`
 export const PayMethodCont = styled.div`
 	.payment-benefit-item {
 		~.payment-benefit-item {
-			margin-top: 6px;
+			margin-top: 8px;
 		}
 		
 		.dese-title {
-			margin-bottom: 2px;
+			margin-bottom: 4px;
 		}
 	}
 `;

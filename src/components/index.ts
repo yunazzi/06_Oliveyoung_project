@@ -35,6 +35,7 @@ export {Header} from '@/components/organisms/header/Header.tsx';
 export {Footer} from '@/components/organisms/footer/Footer.tsx';
 export {Gnb} from '@/components/organisms/gnb/Gnb.tsx';
 export {ContentWrap} from '@/components/organisms/contentWrap/ContentWrap.tsx';
+export {Dialog} from "@/components/organisms/dialog/Dialog.tsx";
 
 // layout
 export {Layout} from '@/components/layouts/Layout.tsx';
